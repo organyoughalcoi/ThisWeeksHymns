@@ -347,7 +347,7 @@
           linear-gradient(rgba(248, 237, 212, 0.55), rgba(248, 237, 212, 0.55)),
           url("images/Castlemartyr.png");
         opacity: 0;
-        animation: churchCrossfade 10s infinite;
+        animation: churchCrossfade 8s infinite;
       }
 
       @keyframes churchCrossfade {
@@ -371,6 +371,123 @@
           animation: none;
         }
       }
+      /* Introductory cards and compact voting controls */
+      .instructions h2 {
+        margin: 0 0 14px;
+        text-align: center;
+        color: #68162b;
+      }
+      .instructions p {
+        text-align: justify;
+      }
+      .united-services {
+        background: #f4ecd5;
+        border-radius: 6px;
+        padding: 12px;
+        margin: 12px 0;
+      }
+      .united-services strong {
+        color: #68162b;
+      }
+      .united-services div + div {
+        border-top: 1px solid #d2c4a2;
+        padding-top: 10px;
+        margin-top: 10px;
+      }
+      .service-note {
+        font-size: 0.94em;
+      }
+      .service-list {
+        list-style: none;
+        background: #f4ecd5;
+        border-radius: 6px;
+        padding: 12px;
+        margin: 12px 0 16px;
+      }
+
+      .service-list strong {
+        color: #68162b;
+      }
+
+      .service-list li + li {
+        border-top: 1px solid #d2c4a2;
+        padding-top: 10px;
+        margin-top: 10px;
+      }
+      #beginVoting {
+        width: 100%;
+        background: #24563c;
+        border-color: #24563c;
+        margin-top: 6px;
+      }
+      #beginVoting:hover {
+        background: #193e2b;
+      }
+      #showIntroduction {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+      .toolbar .actions {
+        flex-wrap: nowrap;
+      }
+      .toolbar .actions button {
+        min-width: 0;
+        padding: 8px 5px;
+      }
+      .next-ordinal {
+        vertical-align: baseline;
+      }
+      header h2 {
+        margin-top: 0.8em;
+      }
+      @media (max-width: 600px) {
+        header {
+          padding: 20px 12px;
+          margin-bottom: 16px;
+        }
+        header h1 {
+          font-size: 1.35rem;
+          line-height: 1.25;
+        }
+        header h2 {
+          font-size: 1.25rem;
+        }
+        header .liturgical-day {
+          font-size: 1.05rem;
+        }
+        .toolbar {
+          padding: 6px 0 8px;
+        }
+        .preference-prompt {
+          font-size: 1rem;
+          padding: 8px 6px;
+          margin-bottom: 5px;
+        }
+        .status {
+          margin-bottom: 5px;
+        }
+        .toolbar .actions {
+          gap: 5px;
+        }
+        .toolbar .actions button {
+          font-size: 0.85rem;
+          min-height: 48px;
+        }
+      }
+      #finished {
+        background: #dcebdc;
+        border: 1px solid #729477;
+        text-align: center;
+      }
+
+      #finished h2 {
+        color: #24563c;
+        margin-top: 0;
+      }
+
+      #finished p {
+        margin-bottom: 0;
+      }
     </style>
   </head>
   <body>
@@ -381,7 +498,6 @@
           <em style="font-size: 0.8em">and</em><br />
           St Anne’s Church, Castlemartyr
         </h1>
-        <br />
         <h2>Your Favourite Christmas Carols</h2>
         <p class="liturgical-day">Christmas 2026</p>
       </header>
@@ -402,60 +518,131 @@
           <button type="button" id="retryStatus" hidden>Try again</button>
         </section>
         <section id="voting" hidden>
-          <div class="instructions">
-            <p><strong>Vote for your favourite Christmas carols.</strong></p>
-            <p>
-              Tap or click your favourite carol to give it your No. 1 vote. Then
-              choose your second favourite, your third favourite, and so on.
-            </p>
-            <p>
-              You may stop whenever you wish. Or if you want, you can rank all
-              22 carols. Each selected carol moves to the bottom of the ballot
-              paper, in preference order. To remove a preference, tap or click
-              that carol again in your selected list. The remaining preferences
-              will be renumbered automatically.
-            </p>
-          </div>
-          <div class="toolbar">
-            <div
-              id="next"
-              class="preference-prompt"
-              role="status"
-              aria-live="polite"
+          <div id="introduction">
+            <section
+              class="instructions service-card"
+              aria-labelledby="servicesTitle"
             >
-              Tap on a carol to give it your 1st Preference Vote
-            </div>
-            <div class="status">
-              <span id="count">0 of 22 preferences</span>
-            </div>
-            <div class="actions">
-              <button type="button" class="secondary" id="undo" disabled>
-                Undo last preference</button
-              ><button type="button" class="secondary" id="reset" disabled>
-                Start again</button
-              ><button type="button" id="reviewTop" disabled>
-                Finish Voting & Review Ballot
+              <h2 id="servicesTitle">Christmas Services</h2>
+              <p>This year we have United Carol Services in both churches:</p>
+              <div class="united-services">
+                <div>
+                  <strong>Sunday 13 December — 3:30 pm</strong><br />St Anne’s,
+                  Castlemartyr
+                </div>
+                <div>
+                  <strong>Sunday 20 December — 11:30 am</strong><br />St Mary’s,
+                  Youghal
+                </div>
+              </div>
+              <p class="service-note">
+                <em
+                  >There will be no morning service in Youghal on the day of the
+                  Castlemartyr Carol Service, and vice versa.</em
+                >
+              </p>
+              <p>
+                In addition, we will be singing carols at all of the following
+                services:
+              </p>
+              <ul class="service-list">
+                <li>
+                  <strong>Christmas Eve, Thursday 24 December — 11:00 pm</strong><br />St Mary’s, Youghal
+                </li>
+                <li>
+                  <strong>Christmas Day, Friday 25 December — 10:00 am</strong><br />St Anne’s, Castlemartyr
+                </li>
+                <li>
+                  <strong>Christmas Day, Friday 25 December — 11:30 am</strong><br />St Mary’s, Youghal
+                </li>
+                <li>
+                  <strong>Sunday 27 December — 11:00 am</strong><br />St Mary’s, Youghal
+                  <i>(No service in Castlemartyr)</i>
+                </li>
+              </ul>
+              <p>We would like to know what  Christmas carols you like  — not just the well-known favourites, 
+                but also those we sing less often.</p>
+              <p>Some carols may be sung in both churches, others in just one, and the most popular may be sung 
+                at several services. While we may not be able to include everyone’s favourites, we will do our best.</p> 
+              <p>The final selection will be made by Rev. Elise Hanley and Rev. Jean Taylor, taking account of the nature
+                 of each service and overall liturgical considerations. Your votes will play an important part in shaping that selection.</p>
+            </section>
+            <section class="instructions" aria-labelledby="instructionsTitle">
+              <h2 id="instructionsTitle">
+                Vote for your favourite Christmas carols
+              </h2>
+              <p>
+                Tap or click your favourite carol to give it your No. 1 vote.
+                Then choose your second favourite, your third favourite, and so
+                on.
+              </p>
+              <p>
+                <strong
+                  >You can vote for as many or as few carols as you
+                  wish.</strong
+                >
+              </p>
+              <p>
+                Each selected carol moves to the bottom of the ballot paper, in
+                preference order. To remove a preference, tap or click that
+                carol again in your selected list. The remaining preferences
+                will be renumbered automatically.
+              </p>
+              <button type="button" id="beginVoting" aria-controls="ballotArea">
+                Begin Voting ↓
               </button>
-            </div>
+            </section>
           </div>
-          <ul
-            class="ballot"
-            id="ballot"
-            aria-label="Remaining Christmas carols"
-          ></ul>
-          <section class="ranked-section" id="rankedSection" hidden>
-            <h2>Your selected carols</h2>
-            <p>Tap a selected carol to remove its preference.</p>
+          <div id="ballotArea" hidden>
+            <button
+              type="button"
+              class="secondary"
+              id="showIntroduction"
+              aria-controls="introduction"
+            >
+              View service details &amp; voting instructions
+            </button>
+            <div class="toolbar">
+              <div
+                id="next"
+                class="preference-prompt"
+                role="status"
+                aria-live="polite"
+              >
+                Tap on a carol to give it your 1st Preference Vote
+              </div>
+              <div class="status">
+                <span id="count">0 of 22 preferences</span>
+              </div>
+              <div class="actions">
+                <button type="button" class="secondary" id="undo" disabled>
+                  Undo last vote</button
+                ><button type="button" class="secondary" id="reset" disabled>
+                  Start again</button
+                ><button type="button" id="reviewTop" disabled>
+                  Finish &amp; Review
+                </button>
+              </div>
+            </div>
             <ul
               class="ballot"
-              id="ranked"
-              aria-label="Selected Christmas carols in preference order"
+              id="ballot"
+              aria-label="Remaining Christmas carols"
             ></ul>
-          </section>
-          <div class="bottom">
-            <button type="button" id="reviewBottom" disabled>
-              Review my ballot paper
-            </button>
+            <section class="ranked-section" id="rankedSection" hidden>
+              <h2>Your selected carols</h2>
+              <p>Tap a selected carol to remove its preference.</p>
+              <ul
+                class="ballot"
+                id="ranked"
+                aria-label="Selected Christmas carols in preference order"
+              ></ul>
+            </section>
+            <div class="bottom">
+              <button type="button" id="reviewBottom" disabled>
+                Review my ballot paper
+              </button>
+            </div>
           </div>
         </section>
         <section class="review" id="review" hidden>
@@ -645,7 +832,7 @@
         $("next").innerHTML = remaining.length
           ? 'Tap on a carol to give it your <span class="next-ordinal">' +
             ordinal(preferences.length + 1) +
-            "</span> Preference Vote. You can vote for as many or as few carols as you wish."
+            "</span> Preference Vote"
           : "All 22 preferences allocated — review your ballot";
         $("undo").disabled = !history.length;
         $("reset").disabled = !preferences.length;
@@ -697,10 +884,17 @@
         $("reviewTop").focus({ preventScroll: true });
       });
       function showFinished(message) {
-        $("voting").hidden = true;
+        $("voting").hidden = false;
+        $("introduction").hidden = false;
+        $("ballotArea").hidden = true;
+        $("instructionsTitle").closest("section").hidden = true;
+
         $("review").hidden = true;
         $("finished").hidden = false;
         $("finishedMessage").textContent = message;
+
+        $("voting").before($("finished"));
+
         $("finishedTitle").focus();
         window.scrollTo(0, 0);
       }
@@ -811,6 +1005,20 @@
           clearTimeout(timeout);
         }
       }
+      $("beginVoting").addEventListener("click", () => {
+        $("introduction").hidden = true;
+        $("ballotArea").hidden = false;
+        $("showIntroduction").focus({ preventScroll: true });
+        $("ballotArea").scrollIntoView({ block: "start" });
+      });
+      $("showIntroduction").addEventListener("click", () => {
+        if (moving) return;
+        $("ballotArea").hidden = true;
+        $("introduction").hidden = false;
+        $("servicesTitle").scrollIntoView({ block: "start" });
+        $("servicesTitle").setAttribute("tabindex", "-1");
+        $("servicesTitle").focus({ preventScroll: true });
+      });
       $("retryStatus").addEventListener("click", checkVotingStatus);
       checkVotingStatus();
     </script>
