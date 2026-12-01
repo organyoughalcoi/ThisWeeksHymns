@@ -220,9 +220,10 @@
         padding: 34px 20px 30px;
         border: 1px solid #b69a55;
         border-radius: 10px;
-        background:
-          linear-gradient(rgba(248, 237, 212, 0.55), rgba(248, 237, 212, 0.55)),
-          url("images/church.png") center center / cover no-repeat;
+                background: #f8edd4;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         color: #68162b;
         text-shadow:
           0 0 4px #fffdf7,
@@ -318,6 +319,58 @@
         border-radius: 6px;
         box-shadow: 0 4px 12px #26392d33;
         overflow: hidden;
+      }
+
+            header::before,
+      header::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        pointer-events: none;
+      }
+
+      header::before {
+        background-image:
+          linear-gradient(
+            rgba(248, 237, 212, 0.55),
+            rgba(248, 237, 212, 0.55)
+          ),
+          url("images/church.png");
+      }
+
+      header::after {
+        background-image:
+          linear-gradient(
+            rgba(248, 237, 212, 0.55),
+            rgba(248, 237, 212, 0.55)
+          ),
+          url("images/St Anne's Castlemartyr.webp");
+        opacity: 0;
+        animation: churchCrossfade 8s infinite;
+      }
+
+      @keyframes churchCrossfade {
+        0%, 37.5% {
+          opacity: 0;
+        }
+
+        50%, 87.5% {
+          opacity: 1;
+        }
+
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        header::after {
+          animation: none;
+        }
       }
     </style>
   </head>
