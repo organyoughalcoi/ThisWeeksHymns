@@ -192,7 +192,10 @@
         text-align: center;
         margin: 14px 0;
       }
-      #submitMessage { color: #8b2037; font-weight: bold; }
+      #submitMessage {
+        color: #8b2037;
+        font-weight: bold;
+      }
       [hidden] {
         display: none !important;
       }
@@ -220,7 +223,7 @@
         padding: 34px 20px 30px;
         border: 1px solid #b69a55;
         border-radius: 10px;
-                background: #f8edd4;
+        background: #f8edd4;
         position: relative;
         isolation: isolate;
         overflow: hidden;
@@ -321,7 +324,7 @@
         overflow: hidden;
       }
 
-            header::before,
+      header::before,
       header::after {
         content: "";
         position: absolute;
@@ -335,30 +338,26 @@
 
       header::before {
         background-image:
-          linear-gradient(
-            rgba(248, 237, 212, 0.55),
-            rgba(248, 237, 212, 0.55)
-          ),
+          linear-gradient(rgba(248, 237, 212, 0.55), rgba(248, 237, 212, 0.55)),
           url("images/church.png");
       }
 
       header::after {
         background-image:
-          linear-gradient(
-            rgba(248, 237, 212, 0.55),
-            rgba(248, 237, 212, 0.55)
-          ),
-          url("images/St Anne's Castlemartyr.webp");
+          linear-gradient(rgba(248, 237, 212, 0.55), rgba(248, 237, 212, 0.55)),
+          url("images/Castlemartyr.png");
         opacity: 0;
-        animation: churchCrossfade 8s infinite;
+        animation: churchCrossfade 10s infinite;
       }
 
       @keyframes churchCrossfade {
-        0%, 37.5% {
+        0%,
+        37.5% {
           opacity: 0;
         }
 
-        50%, 87.5% {
+        50%,
+        87.5% {
           opacity: 1;
         }
 
@@ -377,15 +376,29 @@
   <body>
     <div class="page">
       <header>
-        <h1>St Mary’s Collegiate Church</h1>
-        <p class="location">Youghal<br />County Cork</p>
+        <h1>
+          St Mary’s Collegiate Church, Youghal<br />
+          <em style="font-size: 0.8em">and</em><br />
+          St Anne’s Church, Castlemartyr
+        </h1>
+        <br />
         <h2>Your Favourite Christmas Carols</h2>
         <p class="liturgical-day">Christmas 2026</p>
       </header>
       <main>
-        <section class="review" id="pollStatus" role="status" aria-live="polite" style="text-align: center">
-          <h2 id="pollStatusTitle" style="color: var(--wine)">Checking voting status…</h2>
-          <p id="pollStatusMessage">Please wait while the voting service is contacted.</p>
+        <section
+          class="review"
+          id="pollStatus"
+          role="status"
+          aria-live="polite"
+          style="text-align: center"
+        >
+          <h2 id="pollStatusTitle" style="color: var(--wine)">
+            Checking voting status…
+          </h2>
+          <p id="pollStatusMessage">
+            Please wait while the voting service is contacted.
+          </p>
           <button type="button" id="retryStatus" hidden>Try again</button>
         </section>
         <section id="voting" hidden>
@@ -396,11 +409,11 @@
               choose your second favourite, your third favourite, and so on.
             </p>
             <p>
-              You may stop whenever you wish. Or if you want, you can  rank all 22 carols. 
-              Each selected carol moves to the bottom of the ballot paper, in
-              preference order. To remove a preference, tap or click that carol
-              again in your selected list. The remaining preferences will be
-              renumbered automatically.
+              You may stop whenever you wish. Or if you want, you can rank all
+              22 carols. Each selected carol moves to the bottom of the ballot
+              paper, in preference order. To remove a preference, tap or click
+              that carol again in your selected list. The remaining preferences
+              will be renumbered automatically.
             </p>
           </div>
           <div class="toolbar">
@@ -453,11 +466,11 @@
           <div class="actions">
             <button type="button" class="secondary" id="back">
               Return to ballot</button
-            ><button type="button" id="confirm">
-              Submit my ballot paper
-            </button>
+            ><button type="button" id="confirm">Submit my ballot paper</button>
           </div>
-          <p class="notice">Your ballot is anonymous. Once submitted, it cannot be changed.</p>
+          <p class="notice">
+            Your ballot is anonymous. Once submitted, it cannot be changed.
+          </p>
           <p id="submitMessage" role="alert" hidden></p>
         </section>
         <section class="review" id="finished" hidden>
@@ -705,23 +718,40 @@
           const response = await fetch(API + "/vote", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ voter_token: token, preferences: [...preferences] }),
+            body: JSON.stringify({
+              voter_token: token,
+              preferences: [...preferences],
+            }),
             signal: controller.signal,
           });
           const result = await response.json();
-          if (response.status === 201 && result.success === true &&
-              result.preferences_recorded === preferences.length) {
-            try { localStorage.setItem(DONE_KEY, "yes"); } catch {}
-            showFinished("Your ballot paper has been successfully recorded. Thank you for taking part.");
+          if (
+            response.status === 201 &&
+            result.success === true &&
+            result.preferences_recorded === preferences.length
+          ) {
+            try {
+              localStorage.setItem(DONE_KEY, "yes");
+            } catch {}
+            showFinished(
+              "Your ballot paper has been successfully recorded. Thank you for taking part.",
+            );
           } else if (response.status === 409 && result.already_voted === true) {
-            try { localStorage.setItem(DONE_KEY, "yes"); } catch {}
-            showFinished("A ballot has already been recorded from this browser. No additional ballot has been recorded.");
+            try {
+              localStorage.setItem(DONE_KEY, "yes");
+            } catch {}
+            showFinished(
+              "A ballot has already been recorded from this browser. No additional ballot has been recorded.",
+            );
           } else {
-            $("submitMessage").textContent = result.message || "Unable to submit your ballot. Please try again.";
+            $("submitMessage").textContent =
+              result.message ||
+              "Unable to submit your ballot. Please try again.";
             $("submitMessage").hidden = false;
           }
         } catch (error) {
-          $("submitMessage").textContent = "We could not confirm whether your ballot was recorded. Please check your internet connection and try again. Your choices have been retained.";
+          $("submitMessage").textContent =
+            "We could not confirm whether your ballot was recorded. Please check your internet connection and try again. Your choices have been retained.";
           $("submitMessage").hidden = false;
         } finally {
           clearTimeout(timeout);
@@ -737,33 +767,45 @@
         $("pollStatus").hidden = false;
         $("retryStatus").hidden = true;
         $("pollStatusTitle").textContent = "Checking voting status…";
-        $("pollStatusMessage").textContent = "Please wait while the voting service is contacted.";
+        $("pollStatusMessage").textContent =
+          "Please wait while the voting service is contacted.";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
         try {
           const response = await fetch(API + "/status", {
-            cache: "no-store", signal: controller.signal,
+            cache: "no-store",
+            signal: controller.signal,
           });
           const result = await response.json();
-          if (!response.ok || result.success !== true || typeof result.voting_open !== "boolean") {
+          if (
+            !response.ok ||
+            result.success !== true ||
+            typeof result.voting_open !== "boolean"
+          ) {
             throw new Error("Invalid voting status");
           }
           if (!result.voting_open) {
             $("pollStatusTitle").textContent = "Voting is now closed";
-            $("pollStatusMessage").textContent = "Thank you to everyone who took part in our Christmas Carol poll.";
+            $("pollStatusMessage").textContent =
+              "Thank you to everyone who took part in our Christmas Carol poll.";
             return;
           }
           $("pollStatus").hidden = true;
           let alreadyVoted = false;
-          try { alreadyVoted = localStorage.getItem(DONE_KEY) === "yes"; } catch {}
+          try {
+            alreadyVoted = localStorage.getItem(DONE_KEY) === "yes";
+          } catch {}
           if (alreadyVoted) {
-            showFinished("A ballot has already been recorded from this browser. Thank you for taking part.");
+            showFinished(
+              "A ballot has already been recorded from this browser. Thank you for taking part.",
+            );
           } else {
             $("voting").hidden = false;
           }
         } catch {
           $("pollStatusTitle").textContent = "Unable to check voting status";
-          $("pollStatusMessage").textContent = "Please check your internet connection and try again.";
+          $("pollStatusMessage").textContent =
+            "Please check your internet connection and try again.";
           $("retryStatus").hidden = false;
         } finally {
           clearTimeout(timeout);
